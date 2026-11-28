@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>twenty two — душа у кожній деталі одягу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0f11;
+      --card-bg: #18181c;
+      --accent-burgundy: #800020;
+      --accent-burgundy-light: #a31c3f;
+      --text-main: #f3f3f5;
+      --text-muted: #a0a0ab;
+      --border-color: #2a2a32;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    .top-bar {
+      background-color: var(--accent-burgundy);
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: rgba(15, 15, 17, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--accent-burgundy-light); }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin: 0 15px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--text-main); }
+
+    .header-actions { display: flex; align-items: center; gap: 20px; }
+
+    .cart-btn {
+      position: relative;
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cart-count {
+      background: var(--accent-burgundy);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+      background: radial-gradient(circle at center, rgba(128, 0, 32, 0.2) 0%, rgba(15, 15, 17, 1) 70%);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .stock-badge {
+      display: inline-block;
+      background-color: rgba(128, 0, 32, 0.3);
+      border: 1px solid var(--accent-burgundy);
+      color: var(--text-main);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .catalog {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+    }
+
+    .product-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-burgundy);
+    }
+
+    .product-image-container {
+      display: flex;
+      flex-direction: column;
+      background-color: transparent;
+      width: 100%;
+    }
+
+    .product-image {
+      position: relative;
+      height: 420px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .image-thumbnails {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      background-color: #101014;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      object-fit: cover;
+      cursor: pointer;
+      opacity: 0.6;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+
+    .thumb.active, .thumb:hover {
+      opacity: 1;
+      border-color: var(--accent-burgundy-light);
+    }
+
+    .product-info {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .product-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .old-price {
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .badge-sale {
+      background-color: var(--accent-burgundy);
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .product-specs {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+    }
+
+    .product-specs li {
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    .btn-buy {
+      margin-top: auto;
+      width: 100%;
+      background-color: var(--accent-burgundy);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn-buy:hover { background-color: var(--accent-burgundy-light); }
+
+    .contacts-section {
+      background-color: var(--card-bg);
+      padding: 60px 20px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 60px;
+    }
+
+    .contacts-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-card h3 { margin-bottom: 15px; color: var(--accent-burgundy-light); }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+      color: var(--text-muted);
+    }
+
+    .contact-item a { color: var(--text-main); text-decoration: none; }
+    .contact-item a:hover { color: var(--accent-burgundy-light); }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      width: 90%;
+      max-width: 500px;
+      padding: 30px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px; right: 20px;
+      font-size: 1.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .size-selector {
+      display: flex;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .size-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      background: none;
+      color: var(--text-main);
+      cursor: pointer;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .size-btn span.stock-count {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .size-btn.active {
+      border-color: var(--accent-burgundy);
+      background-color: rgba(128, 0, 32, 0.2);
+    }
+
+    .delivery-options {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .delivery-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      background: none;
+      color: var(--text-main);
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    .delivery-btn.active {
+      border-color: var(--accent-burgundy);
+      background-color: rgba(128, 0, 32, 0.2);
+    }
+
+    .form-group { margin-bottom: 15px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      background-color: #0f0f11;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: #fff;
+    }
+
+    .support-btn {
+      position: fixed;
+      bottom: 25px; right: 25px;
+      background-color: var(--accent-burgundy);
+      color: #fff;
+      width: 55px; height: 55px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      border: none;
+      z-index: 90;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 15px 20px; }
+      .hero h1 { font-size: 2rem; }
+      .contacts-container { grid-template-columns: 1fr; }
+    }
+  @media(max-width:600px){header{flex-wrap:wrap;gap:12px}nav a{margin:0 6px}.products-grid{grid-template-columns:minmax(0,1fr)}.product-image{height:360px}}</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    🔥 Знижка 15% + Безкоштовна доставка для перших 10 замовлень по Україні та ЄС!
+  </div>
+
+  <header>
+    <a href="#" class="logo">twenty <span>two</span></a>
+    <nav>
+      <a href="#catalog">Колекція</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Кошик <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="stock-badge">Лімітована колекція: залишилось 26 шт.</div>
+    <h1>душа у кожній деталі одягу</h1>
+    <p>Філософський концепт, втілений у високоякісному текстилі. Обмежений тираж з акцентною окантовкою.</p>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <h2 class="section-title">Ексклюзивний Дроп</h2>
+    <div class="products-grid">
+
+      <!-- White T-Shirt -->
+      <div class="product-card">
+        <div class="product-image-container">
+          <div class="product-image">
+            <img id="main-white" src="white-look.jpg" alt="White T-Shirt" onclick="zoomImage('main-white')">
+          </div>
+          <div class="image-thumbnails">
+            <img src="white-look.jpg" class="thumb active" onclick="switchImage('main-white', 'white-look.jpg', this)" alt="White Flat">
+            
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">White "Health & Wisdom"</h3>
+          <div class="product-price">
+            <span>935 ₴</span>
+            <span class="old-price">1100 ₴</span>
+            <span class="badge-sale">-15%</span>
+          </div>
+          <ul class="product-specs">
+            <li><strong>Склад:</strong> 95% бавовна, 5% еластан</li>
+            <li><strong>Догляд:</strong> прання при 30°C, принт не прасувати</li>
+            <li><strong>В наявності:</strong> S (2 шт), M (9 шт), L (2 шт)</li>
+          </ul>
+          <button class="btn-buy" onclick="openBuyModal('white')">Замовити</button>
+        </div>
+      </div>
+
+      <!-- Black T-Shirt -->
+      <div class="product-card">
+        <div class="product-image-container">
+          <div class="product-image">
+            <img id="main-black" src="black.jpg" alt="Black T-Shirt" onclick="zoomImage('main-black')">
+          </div>
+          <div class="image-thumbnails">
+            <img src="black.jpg" class="thumb active" onclick="switchImage('main-black', 'black.jpg', this)" alt="Black Flat">
+            <img src="black-look.jpg" class="thumb" onclick="switchImage('main-black', 'black-look.jpg', this)" alt="Black Model">
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Black "Health & Wisdom"</h3>
+          <div class="product-price">
+            <span>935 ₴</span>
+            <span class="old-price">1100 ₴</span>
+            <span class="badge-sale">-15%</span>
+          </div>
+          <ul class="product-specs">
+            <li><strong>Склад:</strong> 95% бавовна, 5% еластан</li>
+            <li><strong>Догляд:</strong> прання при 30°C, принт не прасувати</li>
+            <li><strong>В наявності:</strong> S (1 шт), M (9 шт), L (3 шт)</li>
+          </ul>
+          <button class="btn-buy" onclick="openBuyModal('black')">Замовити</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contacts-section" id="contacts">
+    <div class="contacts-container">
+      <div class="contact-card">
+        <h3>twenty two support</h3>
+        <p style="color: var(--text-muted); margin-bottom: 15px;">З усіх питань щодо замовлень, розмірів чи співпраці звертайтесь напряму:</p>
+        <div class="contact-item">
+          📞 <strong>Україна:</strong> <a href="tel:+380508643568">+380 50 864 35 68</a>
+        </div>
+        <div class="contact-item">
+          🇪🇺 <strong>ЄС:</strong> <a href="tel:+4591856943">+45 91 85 69 43</a>
+        </div>
+        <div class="contact-item">
+          💬 <strong>Telegram:</strong> <a href="https://t.me/SHOP22UANDEA" target="_blank">@SHOP22UANDEA</a>
+        </div>
+        <div class="contact-item">
+          📍 Україна & Європа (Міжнародна доставка)
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Оплата та Доставка</h3>
+        <div class="contact-item">💳 Оплата за реквізитами після підтвердження замовлення</div>
+        <div class="contact-item">📦 Доставка Новою Поштою по Україні (1-2 дні)</div>
+        <div class="contact-item">🌍 Міжнародна доставка по країнах ЄС (3-7 днів)</div>
+        <div class="contact-item">⏱ Відправка протягом 24 годин</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Buy / Cart -->
+  <div class="modal" id="buyModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('buyModal')">&times;</span>
+      <h3 id="modalTitle">Оформлення замовлення</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;" id="modalPrice">Сума: 935 ₴</p>
+      
+      <div style="margin-top: 15px;">
+        <label style="font-size: 0.85rem; color: var(--text-muted);">Оберіть розмір:</label>
+        <div class="size-selector" id="sizeSelector"></div>
+      </div>
+
+      <div style="margin-top: 15px;">
+        <label style="font-size: 0.85rem; color: var(--text-muted);">Напрямок доставки:</label>
+        <div class="delivery-options">
+          <button type="button" class="delivery-btn active" id="btnDeliveryUA" onclick="setDelivery('UA')">🇺🇦 По Україні (Нова Пошта)</button>
+          <button type="button" class="delivery-btn" id="btnDeliveryEU" onclick="setDelivery('EU')">🇪🇺 Доставка в ЄС</button>
+        </div>
+      </div>
+
+      <form id="paymentForm" onsubmit="handlePayment(event)">
+        <div class="form-group">
+          <label>Ім'я та Прізвище</label>
+          <input type="text" id="custName" required placeholder="Тарас Шевченко">
+        </div>
+        <div class="form-group">
+          <label>Телефон (Viber / Telegram)</label>
+          <input type="tel" id="custPhone" required placeholder="+380XXXXXXXXX або +45XXXXXXXX">
+        </div>
+
+        <div id="fieldsUA">
+          <div class="form-group">
+            <label>Місто та № відділення / поштомату Нової Пошти</label>
+            <input type="text" id="custAddressUA" placeholder="Київ, Відділення №1">
+          </div>
+        </div>
+
+        <div id="fieldsEU" style="display: none;">
+          <div class="form-group">
+            <label>Країна ЄС</label>
+            <input type="text" id="custCountryEU" placeholder="Польща, Німеччина, Іспанія...">
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="form-group" style="flex:1;">
+              <label>Місто та Поштовий індекс</label>
+              <input type="text" id="custCityEU" placeholder="Варшава, 00-001">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Повна адреса (Вулиця, будинок, квартира)</label>
+            <input type="text" id="custAddressEU" placeholder="ul. Marszałkowska 10/2">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-buy" style="margin-top: 15px;">Підтвердити замовлення (935 ₴)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Support -->
+  <div class="modal" id="supportModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeModal('supportModal')">&times;</span>
+      <h3>Онлайн Підтримка</h3>
+      <p style="color: var(--text-muted); margin-bottom: 15px;">Напишіть своє питання, і ми відповімо в Telegram або за допомогою дзвінка.</p>
+      <form onsubmit="handleSupportSubmit(event)">
+        <div class="form-group">
+          <label>Контактний телефон або Telegram</label>
+          <input type="text" id="suppContact" required placeholder="@SHOP22UANDEA або +380...">
+        </div>
+        <div class="form-group">
+          <label>Ваше запитання</label>
+          <textarea id="suppMsg" required style="width:100%; background:#0f0f11; border:1px solid var(--border-color); color:#fff; padding:10px; border-radius:4px; height:80px;"></textarea>
+        </div>
+        <button type="submit" class="btn-buy">Надіслати</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Fullscreen Image Zoom -->
+  <div class="modal" id="imageZoomModal" onclick="closeModal('imageZoomModal')">
+    <span class="close-modal" onclick="closeModal('imageZoomModal')">&times;</span>
+    <img id="zoomedImg" src="" alt="Zoomed view" style="max-width: 90%; max-height: 90vh; object-fit: contain;">
+  </div>
+
+  <button class="support-btn" onclick="openModal('supportModal')">💬</button>
+
+  <footer>
+    <p>&copy; 2026 twenty two. Всі права захищені.</p>
+  </footer>
+
+  <script>
+
+
+    const inventory = {
+      white: { name: 'White "Health & Wisdom"', price: 935, stock: { S: 2, M: 9, L: 2 } },
+      black: { name: 'Black "Health & Wisdom"', price: 935, stock: { S: 1, M: 9, L: 3 } }
+    };
+
+    let selectedProduct = null;
+    let selectedSize = null;
+    let deliveryType = 'UA';
+
+    function switchImage(targetImgId, newSrc, thumbElement) {
+      document.getElementById(targetImgId).src = newSrc;
+      const parentThumbContainer = thumbElement.parentElement;
+      parentThumbContainer.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      thumbElement.classList.add('active');
+    }
+
+    function zoomImage(imgId) {
+      const currentSrc = document.getElementById(imgId).src;
+      document.getElementById('zoomedImg').src = currentSrc;
+      openModal('imageZoomModal');
+    }
+
+    function setDelivery(type) {
+      deliveryType = type;
+      document.getElementById('btnDeliveryUA').classList.toggle('active', type === 'UA');
+      document.getElementById('btnDeliveryEU').classList.toggle('active', type === 'EU');
+      document.getElementById('fieldsUA').style.display = type === 'UA' ? 'block' : 'none';
+      document.getElementById('fieldsEU').style.display = type === 'EU' ? 'block' : 'none';
+
+      document.getElementById('custAddressUA').required = (type === 'UA');
+      document.getElementById('custCountryEU').required = (type === 'EU');
+      document.getElementById('custCityEU').required = (type === 'EU');
+      document.getElementById('custAddressEU').required = (type === 'EU');
+    }
+
+    function openBuyModal(productKey) {
+      selectedProduct = inventory[productKey];
+      document.getElementById('modalTitle').innerText = selectedProduct.name;
+      document.getElementById('modalPrice').innerText = `Сума до сплати: ${selectedProduct.price} ₴`;
+      
+      const sizeContainer = document.getElementById('sizeSelector');
+      sizeContainer.innerHTML = '';
+      
+      let firstAvailable = null;
+      for (const [size, count] of Object.entries(selectedProduct.stock)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'size-btn';
+        btn.innerHTML = `<strong>${size}</strong><span class="stock-count">${count} шт.</span>`;
+        
+        if (count > 0) {
+          if (!firstAvailable) firstAvailable = size;
+          btn.onclick = () => selectSize(size, btn);
+        } else {
+          btn.disabled = true;
+          btn.style.opacity = '0.4';
+        }
+        sizeContainer.appendChild(btn);
+      }
+
+      if (firstAvailable) {
+        selectSize(firstAvailable, sizeContainer.querySelector('.size-btn:not([disabled])'));
+      }
+
+      setDelivery('UA');
+      openModal('buyModal');
+    }
+
+    function selectSize(size, element) {
+      selectedSize = size;
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    async function handlePayment(e) {
+      e.preventDefault();
+
+      const nameInput = document.getElementById('custName');
+      const phoneInput = document.getElementById('custPhone');
+      
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+
+      // Проверка имени и фамилии (минимум 2 слова, от 2 букв)
+      const nameRegex = /^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ'’\s-]{2,}\s+[A-Za-zА-Яа-яЁёІіЇїЄєҐґ'’\s-]{2,}$/;
+      if (!nameRegex.test(name)) {
+        alert("Будь ласка, вкажіть коректне Ім'я та Прізвище (наприклад: Тарас Шевченко)");
+        nameInput.focus();
+        return;
+      }
+
+      // Проверка телефона (от 9 до 15 цифр)
+      const cleanPhone = phone.replace(/\D/g, '');
+      if (cleanPhone.length < 9 || cleanPhone.length > 15) {
+        alert("Будь ласка, введіть коректний номер телефону (наприклад: +380501234567)");
+        phoneInput.focus();
+        return;
+      }
+
+      // Проверка адреса
+      let addressDetails = '';
+      if (deliveryType === 'UA') {
+        const addressUAInput = document.getElementById('custAddressUA');
+        const addressUA = addressUAInput.value.trim();
+
+        if (addressUA.length < 5) {
+          alert("Будь ласка, вкажіть місто та номер відділення Нової Пошти");
+          addressUAInput.focus();
+          return;
+        }
+        addressDetails = `🇺🇦 Україна (Нова Пошта): ${addressUA}`;
+      } else {
+        const country = document.getElementById('custCountryEU').value.trim();
+        const city = document.getElementById('custCityEU').value.trim();
+        const street = document.getElementById('custAddressEU').value.trim();
+
+        if (country.length < 2 || city.length < 2 || street.length < 5) {
+          alert("Будь ласка, заповніть усі поля адреси для доставки в ЄС");
+          return;
+        }
+        addressDetails = `🇪🇺 ЄС: ${country}, ${city}, ${street}`;
+      }
+
+      const text = `🛍 <b>НОВЕ ЗАМОВЛЕННЯ (twenty two)</b>\n\n` +
+                   `👕 <b>Товар:</b> ${selectedProduct.name}\n` +
+                   `📏 <b>Розмір:</b> ${selectedSize}\n` +
+                   `💰 <b>Сума:</b> ${selectedProduct.price} ₴\n\n` +
+                   `👤 <b>Клієнт:</b> ${name}\n` +
+                   `📞 <b>Телефон:</b> ${phone}\n` +
+                   `📍 <b>Адреса:</b> ${addressDetails}`;
+
+      await submitOrder(e, {type:'order',product:Object.keys(inventory).find(k=>inventory[k]===selectedProduct),size:selectedSize,name,phone,delivery:deliveryType,address:addressDetails}, 'buyModal');}
+
+    async function handleSupportSubmit(e) {
+      e.preventDefault();
+      const contact = document.getElementById('suppContact').value;
+      const msg = document.getElementById('suppMsg').value;
+
+      const text = `❓ <b>НОВЕ ПИТАННЯ В ПІДТРИМКУ (twenty two)</b>\n\n` +
+                   `👤 <b>Контакт:</b> ${contact}\n` +
+                   `💬 <b>Повідомлення:</b> ${msg}`;
+
+      await submitOrder(e,{type:'support',contact,message:msg},'supportModal');}
+
+    async function submitOrder(e,payload,modal){
+      const form=e.target, button=form.querySelector('button[type=submit]');
+      if(button.disabled)return;button.disabled=true;
+      try{const r=await fetch('/.netlify/functions/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json();if(!r.ok||!data.ok)throw Error();alert('Дякуємо! Ваш запит надіслано.');closeModal(modal);form.reset();}
+      catch{alert('Не вдалося надіслати. Зверніться до нас у Telegram: @SHOP22UANDEA.');}finally{button.disabled=false;}
+    }
+    function openCart() {
+      alert("Ваш кошик порожній. Оберіть футболку в каталозі для швидкого оформлення!");
+    }
+  </script>
+</body>
+</html>
